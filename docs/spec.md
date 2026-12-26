@@ -51,6 +51,7 @@ Astro + Preact + Tailwind CSS を使用し、SSG としてビルドされる。
 **制約事項**:
 
 - サーバー通信なし。
+- 静的ビルドでは両言語の HTML に Content Security Policy（CSP）を設定する。スクリプトとスタイルは同一オリジンと Astro が生成したハッシュで許可し、画像は同一オリジンに限定する。バックエンドへの接続、フォーム送信、ベース URL の変更を禁止する。
 - BLE デバイスのペアリング情報・接続状態は永続化しない（Web Bluetooth API の制約に準拠）。
 
 ## ペリフェラル検索
@@ -130,6 +131,6 @@ Astro + Preact + Tailwind CSS を使用し、SSG としてビルドされる。
 - Astro / Vite / Preact / Tailwind CSS / Vitest / oxc は本プロジェクトの固定技術スタックとして維持し、メジャー更新時も SSG、Progressive Enhancement、バックエンド通信なしの制約を壊さない。
 - 依存更新後は `npm run format`、`npm run lint`、`npm test -- --run`、`npm run build` を実行し、静的生成とテストが通ることを確認する。
 - 配布元は `.npmrc` で npm 公式 registry に固定し、インストール時スクリプトは原則抑止する。必要なスクリプトだけ、内容を確認してから実行する。
-- Node.js は `^22.23.4 || ^24.22.1 || >=26.12.1`、npm は9.6.5以上を必要とする。Preact は公式 Astro 連携の対応範囲内の最新10系を使い、型検査の TypeScript は公式 checker が対応する6系を使う。
+- Node.js は `^22.24.0 || ^24.24.0 || >=26.15.1`、npm は9.6.5以上を必要とする。Preact は公式 Astro 連携の対応範囲内の最新10系を使い、型検査の TypeScript は公式 checker が対応する6系を使う。
 - 型検査は `npm run check`、実ブラウザ E2E は `npm run test:e2e` を使う。E2E はインストール済み Google Chrome と模擬 BLE API を使い、新しい一時出力先へビルドする。実機互換性を E2E の成功から推定しない。
 - `http-cache-semantics` に関する[GHSA-ch52-4w7c-c8xp](https://github.com/advisories/GHSA-ch52-4w7c-c8xp)は、有効な脆弱性ではないとして2026-10-28に撤回された。現在の未修正脆弱性として扱わない。確認結果は `docs/agent-logs/2026-11-05_08-00-44_セキュリティアップデート.md` に記録する。
