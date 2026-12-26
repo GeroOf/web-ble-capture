@@ -153,6 +153,25 @@ describe("BLE capture", () => {
     },
   );
 
+  it.each(["/", "/ja/"])(
+    "blocks unapproved scripts and network connections at %s",
+    async (path) => {
+      const { page } = await openFixture(browser, origin, contexts);
+      await page.goto(origin + path);
+      const result = await page.evaluate(async () => {
+        const script = document.createElement("script");
+        script.textContent = "document.body.dataset.inlineRan = 'yes'";
+        document.body.append(script);
+        const connected = await fetch("./").then(
+          () => true,
+          () => false,
+        );
+        return { inlineRan: document.body.dataset.inlineRan === "yes", connected };
+      });
+      expect(result).toEqual({ inlineRan: false, connected: false });
+    },
+  );
+
   it("validates search filters and treats chooser cancellation as a normal action", async () => {
     const { page, external, errors } = await openFixture(browser, origin, contexts, {
       mode: "cancel",
